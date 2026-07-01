@@ -1,4 +1,4 @@
-# Godot 4 Headless Server
+# Godot 4 HeadlessServer
 # Render.com deployment
 # Ports: 10000 (WebSocket) | 8080 (Health check)
 
@@ -31,7 +31,8 @@ COPY godot_server.pck /app/godot_server.pck
 RUN chmod +x /app/godot_server
 
 # user:// maps to this path for project name "headlessrender"
-RUN mkdir -p /root/.local/share/godot/app_userdata/headlessrender/packages/
+ENV GODOT_USER_DIR=/app/userdata
+RUN mkdir -p /app/userdata/headlessrender/packages/
 
 EXPOSE 10000
 EXPOSE 8080
