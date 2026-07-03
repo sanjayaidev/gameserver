@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode Maker — Godot 4 Headless Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0d1117;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #8b949e;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        .badge-primary {
+            background: #1f6feb;
+            color: #fff;
+        }
+
+        .badge-secondary {
+            background: #238636;
+            color: #fff;
+        }
+
+        .badge-tertiary {
+            background: #8957e5;
+            color: #fff;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            color: #58a6ff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #21262d;
+        }
+
+        h3 {
+            color: #79c0ff;
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        .file-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-card h3 {
+            margin-top: 0;
+            color: #d29922;
+        }
+
+        .file-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .file-meta span {
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        .file-meta span strong {
+            color: #c9d1d9;
+        }
+
+        pre {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            color: #e6edf3;
+        }
+
+        .highlight {
+            color: #a5d6ff;
+        }
+
+        .comment {
+            color: #8b949e;
+        }
+
+        .string {
+            color: #a5d6ff;
+        }
+
+        .keyword {
+            color: #ff7b72;
+        }
+
+        .ports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .port-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .port-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+
+        .port-purpose {
+            color: #8b949e;
+            margin-top: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #58kog
+        }
+
+        .architecture {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .flow-box {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 0.75rem 1_nospam_1rem;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            color: #58a6ff;
+            margin: 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #8b949e;
+            border-top: 1px solid #30363d;
+            margin-top: 2rem;
+        }
+
+        .lfs-notice {
+            background: #341a00;
+            border: 1px solid #9e6a03;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .lfs-notice p {
+            color: #e3b341;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Episode Maker</h1>
+            <p>Godot 4 Headless Server — AI-Driven Multi-Scene Episode Generation</p>
+            <div style="margin-top: 1rem;">
+                <span class="badge badge-primary">Godot 4</span>
+                <span class="badge badge-secondary">WebSocket</span>
+                <span class="badge badge-tertiary">Docker</span>
+                <span class="badge badge-primary">AI-Powered</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>📁 Repository Files</h2>
+            
+            <div class="file-card">
+                <h3>godot_server</h3>
+                <div class="file-meta">
+                    <span><strong>Type:</strong> Binary executable</span>
+                    <span><strong>Size:</strong> ~69.7 MB</span>
+                    <span><strong>Format:</strong> Git LFS</span>
+                </div>
+                <p>Compiled Godot 4 headless server binary. This is the main server executable that runs the game engine in headless mode for server-side deployment.</p>
+                <div class="lfs-notice">
+                    <p>⚠️ Stored via Git LFS — download required for local use</p>
+                </div>
+            </div>
+
+            <div class="file-card">
+                <h3>godot_server.pck</h3>
+                <div class="file-meta">
+                    <span><strong>Type:</strong> Pack file</span>
+                    <span><strong>Size:</strong> ~20.5 KB</span>
+                    <span><strong>Format:</strong> Git LFS</span>
+                </div>
+                <p>Godot project pack file containing compiled game assets and code. Loaded at runtime with <code>--main-pack</code> flag.</p>
+                <div class="lfs-notice">
+                    <p>⚠️ Stored via Git LFS — download required for local use</p>
+                </div>
+            </div>
+
+            <div class="file-card">
+                <h3>.gitattributes</h3>
+                <div class="file-meta">
+                    <span><strong>Type:</strong> Git configuration</span>
+                </div>
+                <p>Configures Git LFS tracking for the binary files:</p>
+                <pre><code>godot_server filter=lfs diff=lfs merge=lfs -text
+godot_server.pck filter=lfs diff=lfs merge=lfs -text</code></pre>
+            </div>
+
+            <div class="file-card">
+                <h3>Dockerfile</h3>
+                <div class="file-meta">
+                    <span><strong>Type:</strong> Container configuration</span>
+                    <span><strong>Base Image:</strong> ubuntu:22.04</span>
+                </div>
+                <p>Production-ready container setup for Render.com deployment. Installs Godot 4 headless dependencies and configures the server runtime.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>🌐 Network Ports</h2>
+            <div class="ports-grid">
+                <div class="port-card">
+                    <div class="port-number">10000</div>
+                    <div class="port-purpose">WebSocket Server<br><small>Primary game communication</small></div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">8080</div>
+                    <div class="port-purpose">Health Check<br><small>Render.com monitoring</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🏗️ System Architecture</h2>
+            <div class="architecture">
+                <div class="flow-step">
+                    <div class="flow-box">AI Prompt</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">EpisodeDirector</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">Scene Script</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-box">Scene Script</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">CommandReader</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">CommandExecutor</div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-box">CommandExecutor</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">SceneManager</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">Live Scene</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 Deployment</h2>
+            <p>Configured for <strong>Render.com</strong> with the following environment:</p>
+            <ul class="feature-list">
+                <li>Ubuntu 22.04 base with Godot 4 headless dependencies</li>
+                <li>User data directory: <code>/app/userdata/headlessrender/</code></li>
+                <li>TTS cache storage in userdata path</li>
+                <li>Auto-configured <code>RENDER_EXTERNAL_URL</code> injection</li>
+            </ul>
+            <h3>Required Environment Variables</h3>
+            <pre><code>FEEDER_SECRET=your_secret_key    # Set in Render dashboard
+RENDER_EXTERNAL_URL             # Auto-injected by Render</code></pre>
+        </section>
+
+        <section>
+            <h2>🎮 Core Features</h2>
+            <ul class="feature-list">
+                <li><strong>Multi-Scene Episodes:</strong> AI generates full episodes with multiple scenes</li>
+                <li><strong>Dynamic Casting:</strong> Spawn, reposition, and despawn characters automatically</li>
+                <li><strong>Scene Swapping:</strong> Load different 3D set environments on the fly</li>
+                <li><strong>Voice Synthesis:</strong> Free TTS via Google Translate (no API key)</li>
+                <li><strong>Backward Compatible:</strong> Original one-shot/live-loop mode still works</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📦 Key Components</h2>
+            <div class="tech-stack">
+                <span class="badge badge-primary">CharacterRoster</span>
+                <span class="badge badge-primary">SceneManager</span>
+                <span class="badge badge-primary">VoiceService</span>
+                <span class="badge badge-primary">EpisodeDirector</span>
+                <span class="badge badge-secondary">CommandReader</span>
+                <span class="badge badge-secondary">CommandExecutor</span>
+                <span class="badge badge-secondary">CharacterController</span>
+                <span class="badge badge-tertiary">GameDirector</span>
+                <span class="badge badge-tertiary">AIRunner</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>🐳 Docker Quick Start</h2>
+            <pre><code># Build the image
+docker build -t episode-maker .
+
+# Run the container
+docker run -p 10000:10000 -p 8080:8080 \
+  -e FEEDER_SECRET=your_secret_key \
+  episode-maker</code></pre>
+        </section>
+
+        <section>
+            <h2>📝 Script Format</h2>
+            <p>The AI generates scene scripts in a custom DSL:</p>
+            <pre><code>SCENE: village_square
+SET: res://scenes/sets/village_square.tscn
+CAST: Hero=res://characters/hero.tscn@p1, Rage=res://characters/rage.tscn@p4
+
+Hero: face Rage
+Hero: say "You shouldn't have come back." neutral
+CamScene: shot closeup Hero
+Rage: say "I had no choice." sad
+
+CUT
+
+SCENE: throne_room
+SET: res://scenes/sets/throne_room.tscn
+CAST: Hero@p1, King=res://characters/king.tscn@p2</code></pre>
+        </section>
+
+        <footer>
+            <p>Episode Maker — Godot 4 Headless Server</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Built with Godot 4 • Deployed on Render • AI-Powered</p>
+        </footer>
+    </div>
+</body>
+</html>
